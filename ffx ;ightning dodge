@@ -1,0 +1,17 @@
+import pyautogui
+from PIL import ImageGrab
+import time
+
+x, y = 1500, 1500
+
+inital_color = ImageGrab.grab().getpixel((x, y))
+
+while True:
+current_color = ImageGrab.grab().getpixel((x, y))
+
+if current_color != inital_color:
+print(color changed! Pressing key...")
+pyautogui.press('x')
+inital_color = current_color
+
+time.sleep(0.1)
